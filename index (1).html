@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lujain B-well</title>
+<meta name="description" content="Lujain B-well: an interactive supplement guide with a body map, absorption lab, match game, and quiz. Learn what 33 supplements do and how to use them safely.">
+<meta name="theme-color" content="#07040f">
+<meta property="og:title" content="Lujain B-well">
+<meta property="og:description" content="An interactive, cinematic guide to supplements: body map, absorption lab, match game, and quiz.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#f4efff;--bg2:#ffe9f1;--ink:#2a1a52;--mut:#6a5c8c;--card:#fff;--line:#ddd2f5;--acc:#6a3df0;--accink:#fff;--ok:#18864f;--no:#c23b4d;--shelf:#cdb8f5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1238;--bg2:#2c1236;--ink:#f2ecff;--mut:#b4a6dc;--card:#271b52;--line:#40307a;--acc:#a78bff;--accink:#1a1238;--ok:#6fe0a0;--no:#ff8a9a;--shelf:#4a3a8c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1a1238;--bg2:#2c1236;--ink:#f2ecff;--mut:#b4a6dc;--card:#271b52;--line:#40307a;--acc:#a78bff;--accink:#1a1238;--ok:#6fe0a0;--no:#ff8a9a;--shelf:#4a3a8c;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:linear-gradient(160deg,var(--bg),var(--bg2)) fixed;font:400 16px/1.55 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+.hero{padding:40px 0 10px;text-align:center}
+.hero h1{font-size:clamp(2.4rem,8vw,4.6rem);font-weight:800;line-height:1}
+.hero p{max-width:50ch;margin:14px auto 0;color:var(--mut);font-size:1.1rem}
+.row{display:flex;justify-content:center;align-items:flex-end;gap:10px;margin-top:26px}
+.row .bottle{width:62px;pointer-events:none}
+h2{font-size:1.9rem;margin-bottom:4px}
+.nav{display:flex;justify-content:center;gap:10px;margin-top:22px;flex-wrap:wrap}.nav a{background:var(--card);border:2px solid var(--line);color:var(--ink);text-decoration:none;font-weight:800;padding:9px 18px;border-radius:99px}.nav a.go{background:var(--acc);border-color:var(--acc);color:var(--accink)}.nav a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+section{padding:34px 0}
+.sub{color:var(--mut);margin:0 0 16px}
+.goals{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+.goal{border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 .95rem Nunito,sans-serif;padding:9px 16px;border-radius:99px;cursor:pointer}
+.goal[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.count{color:var(--mut);font-size:.9rem;margin:6px 0 14px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:26px 14px;padding-bottom:6px}
+.slot{background:none;border:0;padding:0 0 12px;cursor:pointer;color:var(--ink);font:inherit;text-align:center;border-bottom:8px solid var(--shelf);border-radius:0 0 6px 6px}
+.slot[hidden]{display:none}
+.slot:hover .bottle,.slot:focus-visible .bottle{transform:translateY(-8px) rotate(-3deg)}
+.slot:focus-visible,.goal:focus-visible,.opt:focus-visible,.btn:focus-visible,.x:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.bottle{width:92px;margin:0 auto;transition:transform .2s}
+.cap{height:16px;width:48%;margin:0 auto;border-radius:5px 5px 2px 2px;background:hsl(var(--h) 55% 30%)}
+.neck{height:7px;width:58%;margin:0 auto;background:hsl(var(--h) 60% 50%)}
+.body{border-radius:16px 16px 20px 20px;background:linear-gradient(100deg,hsl(var(--h) 75% 62%),hsl(var(--h) 80% 50%));padding:26px 7px 12px;aspect-ratio:3/3.6;display:flex}
+.label{margin:auto 0 0;width:100%;background:#fff;color:#2a1a52;border-radius:6px;padding:6px 2px;font-weight:800;font-size:.7rem;line-height:1.1;text-align:center}
+.label i{display:block;font-style:normal;font-size:1.35rem;line-height:1.2}
+.slot span.n{display:block;margin-top:8px;font-weight:800;font-size:.95rem}
+dialog{border:0;border-radius:18px;padding:0;max-width:520px;width:calc(100% - 28px);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(20,8,60,.45)}
+dialog::backdrop{background:rgba(20,8,50,.6)}
+.dh{padding:20px 22px;background:linear-gradient(100deg,hsl(var(--h) 75% 62%),hsl(var(--h) 80% 50%));color:#fff;display:flex;gap:14px;align-items:center}
+.dh .em{font-size:2.6rem}
+.dh h3{font-size:1.6rem;color:#fff}
+.dh small{opacity:.92}
+.x{margin-left:auto;align-self:flex-start;border:0;background:rgba(255,255,255,.25);color:#fff;border-radius:50%;width:34px;height:34px;font-size:1.1rem;cursor:pointer}
+.db{padding:6px 22px 22px;max-height:62vh;overflow:auto}
+.db h4{margin:16px 0 4px;font-family:Fraunces,serif;font-size:1.05rem}
+.db p,.db ul{margin:0}.db ul{padding-left:20px}
+.ev{display:inline-block;margin-top:14px;padding:3px 12px;border-radius:99px;background:var(--line);font-weight:800;font-size:.8rem}
+.care{margin-top:14px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--no) 14%,transparent);border:1px solid var(--no)}
+.quiz{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:24px;max-width:660px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.q{font:600 1.25rem Fraunces,Georgia,serif;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:left;margin:0 0 9px;padding:13px 16px;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;cursor:pointer;font:600 1rem Nunito,sans-serif}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}
+.opt.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 18%,transparent)}
+.fb{margin:12px 0;color:var(--mut)}
+.btn{background:var(--acc);color:var(--accink);border:0;border-radius:99px;padding:12px 24px;font:800 1rem Nunito,sans-serif;cursor:pointer}
+.score{font:800 3.4rem Fraunces,serif;line-height:1}
+.mg{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px;max-width:760px}
+.mbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:800;margin-bottom:12px}
+.mcols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcols>div{display:grid;gap:10px;align-content:start}
+.mb,.mt{font:800 .95rem Nunito,sans-serif;text-align:left;border-radius:14px;padding:12px;cursor:pointer;border:3px solid transparent;min-height:58px}
+.mb{display:flex;gap:8px;align-items:center;color:#fff;background:linear-gradient(100deg,hsl(var(--h) 75% 42%),hsl(var(--h) 80% 34%))}
+.mb i{font-style:normal;font-size:1.5rem}
+.mt{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.mb.sel{border-color:var(--ink);transform:scale(1.03)}
+.mb.ok,.mt.ok{border-color:var(--ok)}
+.mb.ok{opacity:.6}
+.mt.ok{background:color-mix(in srgb,var(--ok) 22%,transparent)}
+.mb.bad,.mt.bad{border-color:var(--no)}
+.mt.bad{background:color-mix(in srgb,var(--no) 22%,transparent)}
+.mb:disabled{color:#fff;cursor:default}.mt:disabled{color:var(--ink);cursor:default}
+.mb:focus-visible,.mt:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.ctr{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px;max-width:760px}
+.cust{display:flex;gap:14px;align-items:flex-start;background:var(--bg);border-radius:14px;padding:14px;margin:12px 0}
+.av{font-size:2.6rem;line-height:1}
+.tb{height:12px;background:var(--line);border-radius:9px;overflow:hidden}.tb i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.bt{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}
+.rg{display:grid;gap:6px;margin:12px 0}.rg div{display:flex;justify-content:space-between;gap:10px}
+footer{padding:6px 0 44px;color:var(--mut);font-size:.88rem;max-width:68ch}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+body.lk{overflow:hidden}
+.rv{animation:rise 1.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(28px) scale(.985)}to{opacity:1;transform:none}}
+.bm{display:grid;gap:18px;grid-template-columns:1fr;max-width:860px}
+@media(min-width:760px){.bm{grid-template-columns:260px 1fr;align-items:start}}
+.bm svg{width:100%;max-width:260px;margin:0 auto;display:block}
+.bsh{fill:var(--line);stroke:var(--acc);stroke-width:2;fill-opacity:.7}
+.hs{cursor:pointer}.hs circle{fill:var(--acc);fill-opacity:.25;stroke:var(--acc);stroke-width:2;transition:fill-opacity .2s}
+.hs:hover circle,.hs.on circle{fill-opacity:.75}.hs:focus{outline:none}.hs:focus-visible circle{stroke:var(--ink);stroke-width:3}
+.hs text{font-size:15px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.bp{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px}
+.lab{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px;max-width:760px}
+.lab h4{margin:12px 0 8px;font:800 .95rem Nunito,sans-serif}
+.res{margin-top:18px;padding:16px;border-radius:14px;border:2px solid var(--line);background:var(--bg)}
+.mtr{height:12px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0}.mtr i{display:block;height:100%;transition:width .5s}
+#intro{position:fixed;inset:0;z-index:1000;background:radial-gradient(ellipse at 50% 45%,#0c0724 0%,#03020c 58%,#000 100%);color:#fff;overflow:hidden;transition:opacity 1.1s ease}
+#intro.out{opacity:0;pointer-events:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ictr{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 6vh);text-align:center;padding:0 16px;transition:opacity .6s}
+.iname{font:800 clamp(2.2rem,8vw,4.6rem)/1.05 Fraunces,Georgia,serif;letter-spacing:.07em;background:linear-gradient(90deg,#5aa0ff,#c38bff,#5aa0ff);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transition:opacity 2.2s ease}
+.itag{margin:8px 0 0;letter-spacing:.35em;text-transform:uppercase;font-size:.75rem;color:#9fb0ff;opacity:0;transition:opacity 2.2s ease .4s}
+#intro.show .iname,#intro.show .itag{opacity:1}
+.ibtn{margin-top:24px;padding:15px 34px;border-radius:99px;border:1px solid rgba(150,170,255,.65);background:rgba(70,80,220,.2);color:#fff;font:800 .95rem Nunito,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 0 28px rgba(110,90,255,.55),inset 0 0 18px rgba(120,150,255,.25);opacity:0;pointer-events:none;transition:opacity 1s,transform .2s,box-shadow .2s}
+#intro.ready .ibtn{opacity:1;pointer-events:auto}
+.ibtn:hover{transform:scale(1.06);box-shadow:0 0 44px rgba(140,110,255,.85),inset 0 0 22px rgba(140,170,255,.4)}
+.ibtn:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#intro.go .ictr{opacity:0;pointer-events:none}
+#flash{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 46%,rgba(190,170,255,.95),rgba(70,110,255,.5) 30%,transparent 62%)}
+#intro.go #flash{animation:fl 1.7s ease-out both}
+@keyframes fl{0%{opacity:0}40%{opacity:.9}100%{opacity:0}}
+
+/* ===== Premium cinematic layer ===== */
+:root:root:root{--bg:#07040f;--bg2:#0d0620;--ink:#f4f0fd;--mut:#a9a1c8;--card:rgba(255,255,255,.045);--line:rgba(190,170,255,.16);--acc:#a78bff;--accink:#0b0618;--ok:#7fe0ae;--no:#ff9aa8;--shelf:rgba(160,130,255,.25);color-scheme:dark}
+html{background:#05030b}
+body{background:radial-gradient(1100px 700px at 12% -8%,rgba(112,62,226,.30),transparent 60%),radial-gradient(900px 640px at 98% 8%,rgba(60,96,255,.16),transparent 60%),radial-gradient(800px 600px at 50% 110%,rgba(150,60,220,.18),transparent 60%),linear-gradient(180deg,#07040f,#0b0620 55%,#05030b) fixed;font-weight:400;letter-spacing:.005em}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.beams{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.beams::before,.beams::after{content:"";position:absolute;top:-30vh;width:34vw;height:150vh;filter:blur(36px);background:linear-gradient(180deg,rgba(160,130,255,.20),rgba(100,120,255,.05) 55%,transparent 80%);transform:translateY(calc(var(--sy,0)*-.08px)) rotate(18deg);animation:sway 20s ease-in-out infinite alternate}
+.beams::before{left:6vw}.beams::after{right:4vw;width:22vw;transform:translateY(calc(var(--sy,0)*-.05px)) rotate(-16deg);animation-duration:26s;opacity:.7}
+@keyframes sway{from{opacity:.55;margin-left:-3vw}to{opacity:1;margin-left:3vw}}
+.wrap{max-width:1120px}
+.hero{padding:72px 0 28px}
+.hero h1{font:600 clamp(3.2rem,11vw,7.6rem)/.95 Fraunces,Georgia,serif;letter-spacing:-.045em;background:linear-gradient(180deg,#fff 15%,#b7a4ff 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:1.15rem;color:var(--mut);max-width:46ch}
+.row{margin-top:46px;gap:18px}.row .bottle{width:74px}.row .bottle:nth-child(odd){animation-delay:-3s}
+h2{font:600 clamp(2rem,5.5vw,3.5rem)/1.02 Fraunces,Georgia,serif;letter-spacing:-.035em;margin-bottom:10px}
+.sub{color:var(--mut);font-size:1.02rem;max-width:60ch}
+section{padding:64px 0;position:relative}
+section+section::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(180,160,255,.35),transparent)}
+.rv0{opacity:0;transform:translateY(40px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.rv0.in{opacity:1;transform:none}
+.nav a,.goal,.quiz,.mg,.lab,.bp,.res,.mt,.opt{background:rgba(255,255,255,.045);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(190,170,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.quiz,.mg,.lab,.bp{border-radius:26px;box-shadow:0 30px 80px -20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08)}
+.nav a{transition:background .25s,box-shadow .25s,transform .2s}.nav a:hover{background:rgba(167,139,255,.18);transform:translateY(-1px)}
+.nav a.go{background:linear-gradient(135deg,#8f6bff,#5a7bff);border-color:transparent;color:#fff;box-shadow:0 0 28px rgba(120,100,255,.45)}
+.goal{color:var(--ink);transition:background .25s,box-shadow .25s,transform .2s}.goal:hover{background:rgba(167,139,255,.16)}
+.goal[aria-pressed="true"]{background:linear-gradient(135deg,#8f6bff,#5a7bff);border-color:transparent;color:#fff;box-shadow:0 0 24px rgba(130,100,255,.55)}
+.btn{background:linear-gradient(135deg,#8f6bff,#5a7bff);color:#fff;box-shadow:0 8px 28px -6px rgba(110,90,255,.6)}
+.shelf{gap:34px 18px}
+.slot{border-bottom:1px solid rgba(190,170,255,.16);padding-bottom:20px;perspective:700px}
+.slot span.n{margin-top:12px;letter-spacing:.02em;font-weight:600;color:var(--ink)}
+.bottle{position:relative;animation:flt 7s ease-in-out infinite;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.slot:nth-child(3n) .bottle{animation-delay:-2.3s}.slot:nth-child(5n) .bottle{animation-delay:-4.6s}.slot:nth-child(7n) .bottle{animation-delay:-1.2s}
+@keyframes flt{0%,100%{translate:0 0}50%{translate:0 -9px}}
+.bottle::after{content:"";position:absolute;left:8%;right:8%;bottom:-16px;height:14px;background:radial-gradient(ellipse,rgba(0,0,0,.7),transparent 70%);filter:blur(3px)}
+.cap{height:17px;width:50%;border-radius:6px 6px 3px 3px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.35) 0 2px,transparent 2px 5px),linear-gradient(90deg,#2b2540,#a49cc0 35%,#ebe6f8 50%,#6f6890 70%,#241f38);box-shadow:0 2px 3px rgba(0,0,0,.5)}
+.neck{height:8px;width:60%;background:linear-gradient(90deg,hsl(var(--h) 40% 14%),hsl(var(--h) 70% 55%),hsl(var(--h) 40% 14%))}
+.body{position:relative;border-radius:18px 18px 22px 22px;background:linear-gradient(100deg,hsl(var(--h) 70% 13%) 0%,hsl(var(--h) 75% 40%) 20%,hsl(var(--h) 85% 62%) 34%,hsl(var(--h) 70% 33%) 62%,hsl(var(--h) 70% 13%) 100%);box-shadow:inset 6px 0 12px rgba(255,255,255,.22),inset -12px 0 18px rgba(0,0,0,.5),0 24px 30px -12px rgba(0,0,0,.8);transform:perspective(600px) rotateY(calc(var(--mx,0)*9deg)) rotateX(calc(var(--my,0)*-6deg));transition:filter .35s,box-shadow .35s}
+.body::before{content:"";position:absolute;left:11%;top:8%;bottom:10%;width:9%;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,.04) 80%);filter:blur(1px)}
+.label{background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(226,218,247,.93));box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.slot:hover .bottle,.slot:focus-visible .bottle{transform:scale(1.07)}
+.slot:hover .body,.slot:focus-visible .body{filter:brightness(1.22) saturate(1.15);box-shadow:inset 6px 0 12px rgba(255,255,255,.3),inset -12px 0 18px rgba(0,0,0,.45),0 0 46px hsl(var(--h) 90% 60%/.55),0 24px 30px -12px rgba(0,0,0,.8)}
+dialog{background:rgba(16,9,38,.86);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);border:1px solid rgba(190,170,255,.22);border-radius:26px;box-shadow:0 40px 100px rgba(0,0,0,.7);overflow:hidden}
+dialog::backdrop{background:rgba(4,2,12,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.dh{background:linear-gradient(120deg,hsl(var(--h) 65% 30%),hsl(var(--h) 75% 46%))}
+.care{background:rgba(255,120,140,.10)}
+.bm svg{filter:drop-shadow(0 0 26px rgba(130,100,255,.22))}
+.bsh{fill:rgba(150,120,255,.07);stroke:rgba(190,170,255,.5);stroke-width:1.5}
+.hs circle{fill-opacity:.18;transition:fill-opacity .3s,filter .3s}
+.hs.on circle{fill-opacity:.85;filter:drop-shadow(0 0 6px var(--acc)) drop-shadow(0 0 18px var(--acc));animation:pls 2.6s ease-in-out infinite}
+@keyframes pls{50%{fill-opacity:.5;stroke-width:4}}
+.mt,.opt{color:var(--ink)}.mt:disabled,.mb:disabled{color:inherit}
+.mt.ok,.opt.ok{background:rgba(127,224,174,.14)}.mt.bad,.opt.no{background:rgba(255,154,168,.14)}
+.tb,.bar,.mtr{background:rgba(255,255,255,.08)}
+footer{font-size:.85rem;opacity:.8}
+@media(prefers-reduced-motion:reduce){.bottle,.beams::before,.beams::after,.hs.on circle{animation:none!important}.rv0{opacity:1;transform:none}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body class="lk">
+<div id="intro" role="dialog" aria-label="Welcome to Lujain B-well">
+<canvas id="cv" aria-hidden="true"></canvas><div id="flash"></div>
+<div class="ictr"><div class="iname">Lujain B-well</div><p class="itag">Your wellness lab</p><button class="ibtn" id="unlock">Unlock the experience</button></div>
+</div>
+<div class="beams" aria-hidden="true"></div><canvas id="fx" aria-hidden="true"></canvas>
+<div class="wrap">
+<div class="hero">
+<h1>Lujain B-well</h1>
+<p>Thirty-three supplements on one shelf. Pick a goal, open a bottle, and learn what it is, what it helps with, and what to watch out for.</p>
+<div class="row" id="hero" aria-hidden="true"></div>
+<div class="nav"><a href="#shelf">Browse the shelf</a><a href="#bodymap">Body map</a><a href="#lab">Absorption lab</a><a href="#match">Match game</a><a class="go" href="#quiz">Take the quiz</a></div>
+</div>
+
+<section id="shelf">
+<h2>What do you want help with?</h2>
+<p class="sub">Choose a goal and the shelf shows the matching bottles.</p>
+<div class="goals" id="goals" role="group" aria-label="Goals"></div>
+<p class="count" id="count" aria-live="polite"></p>
+<div class="shelf" id="grid"></div>
+</section>
+
+<section id="bodymap">
+<h2>🧍 Body map</h2>
+<p class="sub">Tap a glowing spot to see which bottles support that part of the body.</p>
+<div class="bm"><div id="bmsvg"></div><div class="bp" id="bmp" aria-live="polite"><p class="sub" style="margin:0">Tap a spot on the body to begin.</p></div></div>
+</section>
+
+<section id="lab">
+<h2>🧪 Absorption lab</h2>
+<p class="sub">Pick a supplement, then pick what you take it with. See whether it boosts or blocks absorption.</p>
+<div class="lab"><h4>1. Supplement</h4><div class="goals" id="ls"></div><h4>2. Taken with</h4><div class="goals" id="lw"></div><div id="lr" aria-live="polite"></div></div>
+</section>
+
+<section id="match">
+<h2>🎯 Match game</h2>
+<p class="sub">Tap a bottle, then tap what it helps with. Match all six as fast as you can.</p>
+<div class="mg"><div class="mbar"><span>⏱ <span id="mTime">0</span>s</span><span>Moves: <span id="mMoves">0</span></span><span>Matched: <span id="mDone">0</span>/6</span></div>
+<div class="mcols"><div id="mL"></div><div id="mR"></div></div>
+<p class="fb" id="mMsg" aria-live="polite">Pick a bottle to start.</p><button class="btn" id="mNew">New round</button></div>
+</section>
+
+<section id="quiz">
+<h2>🧠 Shelf check quiz</h2>
+<p class="sub">Test what you learned. Pick a quick or full round. Every answer comes with a short explanation.</p>
+<div class="quiz" id="qbox"></div>
+</section>
+
+<footer>For education only, not medical advice. Doses are typical adult ranges. Ask a doctor or pharmacist before starting a supplement, especially if you are pregnant, take medicines, or have a medical condition.</footer>
+</div>
+
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+
+<script>
+var G=["Blood sugar","Sleep & calm","Energy","Bones","Immunity","Heart","Muscle","Skin & joints","Gut","Brain & mood","Urinary"];
+var S=[
+{n:"Cinnamon",e:"🍂",h:28,g:[0],ev:"Mixed evidence",what:"A warm spice from tree bark. Ceylon and cassia are the two main types.",help:["May modestly lower fasting blood sugar","May improve insulin response","Adds flavor with less sugar"],use:"About 1–3 g (½–1 tsp) daily in food or capsules. Prefer Ceylon for regular use.",food:"Oatmeal, yoghurt",care:"Cassia contains coumarin, which can stress the liver in high amounts. Tell your doctor if you take diabetes medicine, since sugar can drop too low."},
+{n:"Chromium",e:"🧪",h:200,g:[0],ev:"Mixed evidence",what:"A trace mineral that helps insulin work in the body.",help:["May help blood sugar control in type 2 diabetes","Supports carbohydrate metabolism","Sometimes used for sugar cravings"],use:"Supplements usually provide 200 mcg daily, often as chromium picolinate. The daily need is only about 25–35 mcg.",food:"Broccoli, whole grains",care:"May lower blood sugar further when combined with diabetes drugs. Use caution with kidney or liver disease."},
+{n:"Vitamin D",e:"☀️",h:48,g:[3,4],ev:"Strong evidence",what:"A fat-soluble vitamin made by skin in sunlight. It helps absorb calcium.",help:["Bone and teeth strength","Immune function","Low levels from little sun"],use:"Often 600–2000 IU daily with a meal that has fat. Blood tests guide higher doses.",food:"Oily fish, egg yolk",care:"Very high doses can raise blood calcium."},
+{n:"Vitamin C",e:"🍊",h:32,g:[4,7],ev:"Moderate evidence",what:"A water-soluble antioxidant needed to make collagen.",help:["Immune support","Iron absorption","Wound healing"],use:"Commonly 250–1000 mg daily. Extra mostly leaves in urine.",food:"Citrus fruits, peppers",care:"High doses can upset the stomach and raise kidney stone risk in some people."},
+{n:"Vitamin B12",e:"⚡",h:350,g:[2],ev:"Strong evidence",what:"A B vitamin needed for nerves and red blood cells.",help:["Preventing B12 anaemia","Nerve health","Energy when truly deficient"],use:"Often 250–1000 mcg daily, or injections if absorption is poor.",food:"Meat, fish",care:"Vegans, older adults, and people on metformin or acid reducers are most at risk of low levels."},
+{n:"Magnesium",e:"🌰",h:160,g:[1,6],ev:"Moderate evidence",what:"A mineral used by muscles, nerves, and energy pathways.",help:["Muscle cramps","Relaxation and sleep quality","Constipation (some forms)"],use:"Often 200–400 mg daily. Glycinate is gentler on the gut than oxide.",food:"Nuts, seeds",care:"Can cause loose stools. Use caution with kidney disease."},
+{n:"Zinc",e:"🛡️",h:205,g:[4,7],ev:"Moderate evidence",what:"A trace mineral used by hundreds of enzymes.",help:["Immune function","Wound healing","May shorten colds if started early"],use:"Usually 8–15 mg daily. Cold lozenges are short term only.",food:"Meat, shellfish",care:"Long-term high doses can cause copper deficiency. Take with food to avoid nausea."},
+{n:"Iron",e:"🩸",h:5,g:[2],ev:"Strong when deficient",what:"A mineral that carries oxygen in red blood cells.",help:["Iron-deficiency anaemia","Tiredness from low iron","Heavy periods and pregnancy needs"],use:"Only when low. Often 30–65 mg elemental iron, with vitamin C.",food:"Red meat, lentils",care:"Take only if tested or advised. Too much is harmful. Can cause constipation and dark stools."},
+{n:"Calcium",e:"🥛",h:215,g:[3],ev:"Strong evidence",what:"The main mineral in bones and teeth. Also used by nerves and muscles.",help:["Bone density","Preventing osteoporosis","Muscle contraction"],use:"Aim for about 1000 mg a day from food plus supplements. Take 500 mg or less at a time.",food:"Dairy, leafy greens",care:"Can cause constipation and reduce absorption of some medicines such as levothyroxine."},
+{n:"Omega-3",e:"🐟",h:190,g:[5],ev:"Moderate evidence",what:"EPA and DHA fats from fish oil or algae oil.",help:["Lowering high triglycerides","Heart health","Brain and eye support"],use:"Typically 250–1000 mg EPA+DHA daily with a meal.",food:"Salmon, sardines",care:"High doses may increase bleeding risk."},
+{n:"Probiotics",e:"🦠",h:100,g:[8],ev:"Depends on strain",what:"Live bacteria or yeast that may support a balanced gut.",help:["Diarrhoea after antibiotics","Some IBS symptoms","Gut comfort"],use:"Strain matters more than brand. Try daily for 2–4 weeks.",food:"Yoghurt, kefir",care:"Use caution if severely immunocompromised. Can cause gas at first."},
+{n:"Creatine",e:"💪",h:15,g:[6,2],ev:"Strong evidence",what:"A compound that helps muscles recycle energy in short, intense efforts.",help:["Strength and power","Muscle gain with training"],use:"3–5 g of creatine monohydrate daily. Loading is not required.",food:"Red meat, fish",care:"Drink enough water. Ask a doctor first if you have kidney disease."},
+{n:"Melatonin",e:"🌙",h:250,g:[1],ev:"Moderate evidence",what:"A hormone your body makes in darkness to signal bedtime.",help:["Jet lag","Shift-work sleep timing","Falling asleep sooner"],use:"Low doses of 0.5–3 mg, 30–60 minutes before bed, short term.",food:"Pistachios, eggs",care:"Can cause next-day drowsiness. Check with a doctor before giving to children."},
+{n:"Ashwagandha",e:"🌿",h:130,g:[1],ev:"Limited evidence",what:"A herb root used for stress.",help:["Perceived stress","Sleep quality"],use:"Root extract, commonly 300–600 mg daily for up to 8 weeks.",food:"",care:"Avoid in pregnancy. Use caution with thyroid conditions. Rare liver injury reported."},
+{n:"Collagen",e:"✨",h:325,g:[7],ev:"Modest evidence",what:"Protein pieces (peptides) from animal connective tissue.",help:["Skin hydration and elasticity","Joint comfort"],use:"Typically 2.5–10 g daily as hydrolysed collagen.",food:"Bone broth, gelatin",care:"Not suitable for vegans. Choose products tested for heavy metals."},
+{n:"Folic acid",e:"🥬",h:80,g:[2],ev:"Strong in pregnancy",what:"The supplement form of folate, a B vitamin needed to build DNA.",help:["Preventing neural tube defects","Making red blood cells"],use:"400 mcg daily from before conception through early pregnancy. Higher doses by prescription only.",food:"Leafy greens, legumes",care:"Can hide B12 deficiency. Follow your doctor’s dose."},
+{n:"Turmeric",e:"🧡",h:42,g:[7],ev:"Moderate evidence",what:"A golden spice whose active compound is curcumin.",help:["Joint pain and stiffness","Antioxidant action"],use:"Curcumin extract 500–1000 mg daily, with black pepper extract or a fatty meal to improve absorption.",food:"Curries, golden milk",care:"Can upset the stomach and interact with blood thinners. Rare liver injury reported with high-dose extracts."},
+{n:"Ginger",e:"🫚",h:36,g:[8],ev:"Moderate evidence",what:"A root used as both a spice and a remedy.",help:["Nausea (pregnancy, motion, chemotherapy)","Digestive comfort"],use:"About 1 g daily in divided doses, as capsules or tea.",food:"",care:"Large amounts can cause heartburn. Use caution with blood thinners."},
+{n:"Berberine",e:"🌼",h:55,g:[0,5],ev:"Moderate (short term)",what:"A plant compound from barberry shrubs.",help:["May lower blood sugar","May lower LDL cholesterol"],use:"Commonly 500 mg two to three times daily with meals for about 3 months.",food:"",care:"Stomach upset is common. Avoid in pregnancy. Interacts with many medicines, including diabetes drugs."},
+{n:"Vitamin K2",e:"🧀",h:118,g:[3],ev:"Emerging evidence",what:"A vitamin that helps direct calcium into bones.",help:["Bone health alongside vitamin D","Normal blood clotting"],use:"Typically 45–180 mcg daily with food.",food:"Natto, cheese",care:"Interacts with warfarin. Ask your doctor first if you take blood thinners."},
+{n:"Selenium",e:"🥜",h:292,g:[4],ev:"Strong when deficient",what:"A trace mineral used by antioxidant enzymes and the thyroid.",help:["Thyroid function","Immune support"],use:"55–200 mcg daily. Do not exceed 400 mcg.",food:"Brazil nuts, fish",care:"Too much causes hair loss, brittle nails, and garlic breath."},
+{n:"CoQ10",e:"❤️‍🔥",h:70,g:[5,2],ev:"Mixed evidence",what:"An antioxidant your cells use to make energy.",help:["Statin-related muscle aches (mixed results)","Heart failure support under medical care"],use:"Commonly 100–200 mg daily with a fatty meal.",food:"Organ meats, fish",care:"May weaken the effect of warfarin."},
+{n:"Glucosamine",e:"🦐",h:178,g:[7],ev:"Mixed evidence",what:"A natural cartilage compound, often made from shellfish shells.",help:["Knee osteoarthritis discomfort"],use:"About 1500 mg daily, often with chondroitin, tried for a few months.",food:"",care:"Shellfish-derived products may not suit shellfish allergy. May affect blood sugar or warfarin."},
+{n:"Biotin",e:"🥚",h:310,g:[7],ev:"Weak unless deficient",what:"Vitamin B7, used to process fats and carbohydrates.",help:["Hair and nail strength only when deficient","Rare deficiency states"],use:"Normal need is about 30 mcg daily. Products often contain 2500–5000 mcg, far more than needed.",food:"Eggs, nuts",care:"High doses can falsely change lab tests, including thyroid and heart-attack tests. Tell the lab."},
+{n:"Psyllium husk",e:"🌾",h:88,g:[8,5],ev:"Strong evidence",what:"Soluble fibre from the husk of Plantago seeds.",help:["Constipation","Lowering LDL cholesterol","Smoother blood sugar after meals"],use:"5–10 g daily in a full glass of water. Start low.",food:"Oats, flaxseed",care:"Drink plenty of water. Take 2 hours apart from medicines."},
+{n:"Whey protein",e:"🥤",h:238,g:[6],ev:"Strong evidence",what:"A fast-digesting milk protein powder.",help:["Reaching daily protein goals","Muscle repair after training"],use:"20–30 g per serving, after exercise or as a snack.",food:"Milk, yoghurt",care:"Not for milk allergy. Whey isolate is lower in lactose."},
+{n:"Ginseng",e:"🌱",h:335,g:[2,9],ev:"Limited evidence",what:"A root (Panax ginseng) used in traditional medicine.",help:["Tiredness","Mental performance"],use:"200–400 mg standardized extract daily, in cycles of 2–3 months.",food:"",care:"Can cause insomnia. May affect blood sugar and warfarin."},
+{n:"Vitamin E",e:"🌻",h:20,g:[7],ev:"Moderate evidence",what:"A fat-soluble antioxidant that protects cell membranes.",help:["Skin protection","Rare deficiency states"],use:"Needs are about 15 mg a day, easily met by food. High doses are not needed.",food:"Nuts, sunflower oil",care:"High doses raise bleeding risk."},
+{n:"Cranberry",e:"🍒",h:345,g:[10],ev:"Moderate evidence",what:"A tart red berry, sold as juice or concentrated extract.",help:["May help prevent repeat urinary tract infections (UTIs)","Urinary tract health"],use:"Extract providing about 36 mg PACs daily, or unsweetened juice. It is for prevention, not for treating an active infection.",food:"Cranberries, cranberry juice",care:"Burning urine, fever, or back pain needs a doctor. Can interact with warfarin. Juice with added sugar adds calories."},
+{n:"Papaya enzyme",e:"🍽️",h:22,g:[8],ev:"Limited evidence",what:"Papain, a protein-digesting enzyme from papaya fruit, sold as chewables or capsules.",help:["Digestive comfort after meals","Bloating and fullness"],use:"Usually 1–2 chewable tablets or capsules with meals, as the label directs.",food:"Ripe papaya, papaya juice",care:"Avoid with a papaya or latex allergy. May raise bleeding risk with warfarin. Avoid unripe papaya in pregnancy."},
+{n:"Brewer’s yeast",e:"🍞",h:72,g:[2,0],ev:"Limited evidence",what:"Inactive yeast left over from brewing beer. It is rich in B vitamins and chromium.",help:["B vitamin boost","May support blood sugar balance","Energy when the diet is low in B vitamins"],use:"Often 1–2 tablespoons (15–30 g) daily. Start small to avoid gas.",food:"",care:"Can cause gas and bloating. Avoid with MAOI medicines (tyramine), Crohn’s disease, or yeast allergy. May lower blood sugar."},
+{n:"Alpha-lipoic acid",e:"🔋",h:225,g:[0],ev:"Moderate evidence",what:"An antioxidant your body makes in small amounts and uses to turn food into energy.",help:["Nerve pain and tingling from diabetes","May help blood sugar control"],use:"Usually 300–600 mg daily, ideally 30 minutes before a meal.",food:"Spinach, broccoli",care:"May lower blood sugar, so check with your doctor if you take diabetes medicine. Can cause nausea or rash. Ask first if you have thyroid disease."},
+{n:"Ginkgo",e:"🍃",h:140,g:[9],ev:"Mixed evidence",what:"An extract from the leaves of the ginkgo tree.",help:["Brain health","Memory support"],use:"120–240 mg standardized extract daily.",food:"",care:"Raises bleeding risk with blood thinners and anti-inflammatories. Stop before surgery."}
+];
+function bottle(x){return '<div class="bottle" style="--h:'+x.h+'"><div class="cap"></div><div class="neck"></div><div class="body"><div class="label"><i>'+x.e+'</i>'+x.n+'</div></div></div>'}
+document.getElementById("hero").innerHTML=[0,1,2,7,9].map(function(i){return bottle(S[i])}).join("");
+var goal=-1,goalsEl=document.getElementById("goals"),grid=document.getElementById("grid"),dlg=document.getElementById("dlg");
+function drawGoals(){goalsEl.innerHTML="";["Show all"].concat(G).forEach(function(t,i){var b=document.createElement("button");b.className="goal";b.textContent=t;b.setAttribute("aria-pressed",goal===i-1);b.onclick=function(){goal=i-1;drawGoals();filt()};goalsEl.appendChild(b)})}
+function filt(){var c=0;[].forEach.call(grid.children,function(el,i){var ok=goal<0||S[i].g.indexOf(goal)>-1;el.hidden=!ok;if(ok)c++});document.getElementById("count").textContent=c+" bottle"+(c===1?"":"s")+" on the shelf"}
+S.forEach(function(x,i){var b=document.createElement("button");b.className="slot";b.innerHTML=bottle(x)+'<span class="n">'+x.n+'</span>';b.setAttribute("aria-label","Open "+x.n);b.onclick=function(){open(i)};grid.appendChild(b)});
+function open(i){var x=S[i];dlg.style.setProperty("--h",x.h);
+ dlg.innerHTML='<div class="dh"><div class="em">'+x.e+'</div><div><h3 id="dt">'+x.n+'</h3><small>'+x.g.map(function(k){return G[k]}).join(" · ")+'</small></div><button class="x" aria-label="Close" onclick="dlg.close()">✕</button></div><div class="db"><span class="ev">'+x.ev+'</span><h4>What is it?</h4><p>'+x.what+'</p><h4>What it helps with</h4><ul>'+x.help.map(function(h){return"<li>"+h+"</li>"}).join("")+'</ul><h4>How it’s typically used</h4><p>'+x.use+'</p>'+(x.food?'<h4>Food sources</h4><p>'+x.food+'</p>':'')+'<div class="care"><b>Watch out:</b> '+x.care+'</div></div>';
+ dlg.showModal()}
+dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+var ALLQ=[
+{q:"Which supplement helps insulin work and is often taken as chromium picolinate?",o:["Chromium","Zinc","Calcium","Melatonin"],a:0,e:"Chromium supports insulin action. Evidence is mixed, so it is not a replacement for diabetes treatment."},
+{q:"Which type of cinnamon is the better choice for regular use because it has very little coumarin?",o:["Cassia","Ceylon","Both are the same","Neither"],a:1,e:"Ceylon (true cinnamon) has far less coumarin than cassia, which can stress the liver in large amounts."},
+{q:"Who is most at risk of low vitamin B12?",o:["Strict vegans","Runners","People who eat eggs","Coffee drinkers"],a:0,e:"B12 is mainly in animal foods. Older adults and metformin users are also at risk."},
+{q:"Cinnamon or chromium taken with diabetes medicine can cause:",o:["Higher blood pressure","Blood sugar dropping too low","Bone loss","Hair loss"],a:1,e:"Both may lower blood sugar, so sugar can fall too far when combined with diabetes drugs. Tell your doctor."},
+{q:"Which supplement has strong evidence for strength and power in training?",o:["Collagen","Ashwagandha","Creatine","Probiotics"],a:2,e:"Creatine monohydrate at 3–5 g daily is a well-known sports supplement."},
+{q:"Folic acid before and during early pregnancy helps prevent:",o:["Neural tube defects","Morning sickness","Stretch marks","Colds"],a:0,e:"400 mcg daily lowers the risk of neural tube defects like spina bifida."},
+{q:"True or false: supplements can replace a balanced diet.",o:["True","False"],a:1,e:"Supplements fill specific gaps. They cannot give you the fibre and variety of whole foods."},
+{q:"Which spice contains curcumin, used for joint inflammation?",o:["Turmeric","Cinnamon","Paprika","Cumin"],a:0,e:"Curcumin comes from turmeric. Black pepper and fat help it absorb."},
+{q:"Which herb is widely used for nausea, including motion sickness?",o:["Ginkgo","Ginger","Ginseng","Ashwagandha"],a:1,e:"About 1 g of ginger daily has good evidence for easing nausea."},
+{q:"Brazil nuts are a rich source of which mineral?",o:["Selenium","Iron","Chromium","Calcium"],a:0,e:"Selenium supports thyroid and immune function. Even 1–2 Brazil nuts can reach daily needs."},
+{q:"Psyllium husk is best described as:",o:["A protein powder","A soluble fibre","A hormone","A herb for sleep"],a:1,e:"Psyllium is a soluble fibre that helps constipation and lowers LDL cholesterol. Take it with plenty of water."},
+{q:"Berberine is mainly used for its effect on:",o:["Bone density","Blood sugar and cholesterol","Hair growth","Vision"],a:1,e:"It may lower blood sugar and LDL, but it interacts with many medicines. Ask a pharmacist first."},
+{q:"What is a risk of taking high-dose biotin before a blood test?",o:["It makes blood thicker","It can falsely change some lab results","It raises iron","It lowers calcium"],a:1,e:"High-dose biotin can interfere with thyroid and troponin tests. Tell the lab you take it."},
+{q:"Which supplement interacts with warfarin and helps direct calcium into bones?",o:["Vitamin K2","Zinc","Melatonin","Collagen"],a:0,e:"Vitamin K affects clotting, so people on warfarin need steady intake and medical advice."}
+];
+var Q=[],qi=0,score=0,box=document.getElementById("qbox");
+function intro(){box.innerHTML='<p class="q">Ready to test yourself?</p><p class="fb">Questions are shuffled every round.</p><button class="btn" id="r8" style="margin:0 8px 8px 0">Quick round · 8 questions</button><button class="btn" id="rall" style="margin:0 8px 8px 0">Full round · '+ALLQ.length+' questions</button>';document.getElementById("r8").onclick=function(){start(8)};document.getElementById("rall").onclick=function(){start(ALLQ.length)}}
+function start(n){Q=ALLQ.slice().sort(function(){return Math.random()-.5}).slice(0,n);qi=0;score=0;showQ()}
+function showQ(){var x=Q[qi];
+ box.innerHTML='<div class="bar"><i style="width:'+(qi/Q.length*100)+'%"></i></div><p class="sub">Question '+(qi+1)+' of '+Q.length+'</p><p class="q">'+x.q+'</p><div id="opts"></div><p class="fb" id="fb" aria-live="polite"></p><div id="nx"></div>';
+ x.o.forEach(function(t,i){var b=document.createElement("button");b.className="opt";b.textContent=t;b.onclick=function(){pick(i)};document.getElementById("opts").appendChild(b)})}
+function pick(i){var x=Q[qi];
+ document.querySelectorAll(".opt").forEach(function(b,j){b.disabled=true;if(j===x.a)b.classList.add("ok");else if(j===i)b.classList.add("no")});
+ if(i===x.a)score++;
+ document.getElementById("fb").textContent=(i===x.a?"Correct. ":"Not quite. ")+x.e;
+ var b=document.createElement("button");b.className="btn";b.textContent=qi<Q.length-1?"Next question":"See my score";
+ b.onclick=function(){qi++;qi<Q.length?showQ():done()};document.getElementById("nx").appendChild(b);b.focus()}
+function done(){var m=score/Q.length>=.85?"Shelf master. You know your supplements.":score/Q.length>=.6?"Nice work. Open the bottles you missed and try again.":"Good start. Explore the shelf and retake the quiz.";
+ box.innerHTML='<div class="bar"><i style="width:100%"></i></div><div class="score">'+score+' / '+Q.length+'</div><p class="q">'+m+'</p><button class="btn" id="again">Retake the quiz</button>';
+ document.getElementById("again").onclick=intro}
+var MP=[["Vitamin D","Helps absorb calcium for bones"],["Cinnamon","Spice that may lower blood sugar"],["Chromium","Trace mineral that helps insulin work"],["Iron","Fixes iron-deficiency anaemia"],["Melatonin","Eases jet lag"],["Creatine","Boosts strength and power"],["Folic acid","Prevents neural tube defects"],["Omega-3","Lowers high triglycerides"],["Probiotics","Helps diarrhoea after antibiotics"],["Magnesium","Relieves muscle cramps"],["Vitamin B12","Needed for nerves and red blood cells"],["Psyllium husk","Soluble fibre for constipation"],["Ginger","Calms nausea"],["Selenium","Supports the thyroid"],["Turmeric","Eases joint stiffness (curcumin)"],["Cranberry","Supports urinary tract health"],["Papaya enzyme","Helps digestion and bloating"],["Brewer’s yeast","Rich in B vitamins and chromium"],["Alpha-lipoic acid","Antioxidant for diabetic nerve symptoms"]];
+var mg={pick:null,done:0,moves:0,t:0,timer:null,on:false};
+function rnd(){return Math.random()-.5}
+function byName(n){for(var i=0;i<S.length;i++)if(S[i].n===n)return S[i]}
+function mStat(){document.getElementById("mTime").textContent=mg.t;document.getElementById("mMoves").textContent=mg.moves;document.getElementById("mDone").textContent=mg.done}
+function mGo(){if(!mg.on){mg.on=true;mg.timer=setInterval(function(){mg.t++;mStat()},1000)}}
+function mNew(){clearInterval(mg.timer);mg.pick=null;mg.done=0;mg.moves=0;mg.t=0;mg.on=false;
+ var pairs=MP.slice().sort(rnd).slice(0,6),L=document.getElementById("mL"),R=document.getElementById("mR");L.innerHTML="";R.innerHTML="";
+ pairs.slice().sort(rnd).forEach(function(p){var s=byName(p[0]),b=document.createElement("button");b.className="mb";b.style.setProperty("--h",s.h);b.dataset.k=p[0];b.innerHTML="<i>"+s.e+"</i>"+s.n;b.onclick=function(){mPick(b)};L.appendChild(b)});
+ pairs.slice().sort(rnd).forEach(function(p){var b=document.createElement("button");b.className="mt";b.dataset.k=p[0];b.textContent=p[1];b.onclick=function(){mTry(b)};R.appendChild(b)});
+ document.getElementById("mMsg").textContent="Pick a bottle to start.";mStat()}
+function mPick(b){if(b.disabled)return;mGo();if(mg.pick)mg.pick.classList.remove("sel");mg.pick=b;b.classList.add("sel");document.getElementById("mMsg").textContent="Now tap what "+b.dataset.k+" helps with."}
+function mTry(t){var m=document.getElementById("mMsg");if(t.disabled)return;if(!mg.pick){m.textContent="Pick a bottle first.";return}
+ var p=mg.pick;mg.moves++;mg.pick=null;p.classList.remove("sel");
+ if(p.dataset.k===t.dataset.k){p.classList.add("ok");t.classList.add("ok");p.disabled=true;t.disabled=true;mg.done++;m.textContent="Match! "+p.dataset.k+" is right.";
+  if(mg.done===6){clearInterval(mg.timer);var best=null;try{best=+localStorage.getItem("lujBest")||null;if(!best||mg.t<best){localStorage.setItem("lujBest",mg.t);best=mg.t}}catch(e){}
+   m.textContent="All six matched in "+mg.t+" seconds with "+mg.moves+" moves."+(best?" Best time: "+best+"s.":"")}}
+ else{p.classList.add("bad");t.classList.add("bad");m.textContent="Not that one. Try again.";setTimeout(function(){p.classList.remove("bad");t.classList.remove("bad")},600)}
+ mStat()}
+document.getElementById("mNew").onclick=mNew;
+var HS=[[9,100,38,"🧠"],[1,142,22,"🌙"],[4,100,92,"🛡️"],[5,86,128,"❤️"],[6,151,138,"💪"],[0,114,162,"🍬"],[2,49,140,"⚡"],[8,100,200,"🥗"],[10,100,232,"💧"],[3,84,300,"🦴"],[7,116,345,"✨"]];
+function bmInit(){var h='<svg viewBox="0 0 200 400" role="group" aria-label="Body map"><circle class="bsh" cx="100" cy="42" r="26"/><rect class="bsh" x="66" y="72" width="68" height="172" rx="28"/><rect class="bsh" x="38" y="82" width="22" height="118" rx="11"/><rect class="bsh" x="140" y="82" width="22" height="118" rx="11"/><rect class="bsh" x="70" y="240" width="28" height="150" rx="14"/><rect class="bsh" x="102" y="240" width="28" height="150" rx="14"/>';
+ HS.forEach(function(p){h+='<g class="hs" tabindex="0" role="button" data-g="'+p[0]+'" aria-label="'+G[p[0]]+'"><title>'+G[p[0]]+'</title><circle cx="'+p[1]+'" cy="'+p[2]+'" r="16"/><text x="'+p[1]+'" y="'+p[2]+'">'+p[3]+'</text></g>'});
+ var el=document.getElementById("bmsvg");el.innerHTML=h+'</svg>';
+ el.addEventListener("click",function(e){var g=e.target.closest(".hs");if(g)bmShow(+g.dataset.g)});
+ el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){var g=e.target.closest&&e.target.closest(".hs");if(g){e.preventDefault();bmShow(+g.dataset.g)}}})}
+function bmShow(g){document.querySelectorAll(".hs").forEach(function(x){x.classList.toggle("on",+x.dataset.g===g)});
+ var em="";HS.forEach(function(p){if(p[0]===g)em=p[3]});
+ var pn=document.getElementById("bmp");pn.innerHTML='<h3>'+em+' '+G[g]+'</h3><p class="sub">Tap a bottle to learn more.</p><div class="goals" id="bmc"></div>';
+ S.forEach(function(x,i){if(x.g.indexOf(g)>-1){var b=document.createElement("button");b.className="goal";b.textContent=x.e+" "+x.n;b.onclick=function(){open(i)};document.getElementById("bmc").appendChild(b)}})}
+var LS=["Vitamin D","Iron","Calcium","Zinc","Magnesium","Omega-3","Vitamin C","Vitamin B12","Vitamin K2"],
+LW=["Fatty meal","Empty stomach","Milk or dairy","Vitamin C","Tea or coffee","Fibre"],
+AB={"Vitamin D":{"Fatty meal":[1,"Fat helps absorb this fat-soluble vitamin."],"Empty stomach":[-1,"Absorption is lower without some fat."]},
+"Iron":{"Vitamin C":[1,"Vitamin C helps convert iron to a form that absorbs better."],"Tea or coffee":[-1,"Tannins in tea and coffee can cut iron absorption. Wait 1–2 hours."],"Milk or dairy":[-1,"Calcium in dairy lowers iron absorption."],"Fibre":[-1,"Fibre can bind iron and lower absorption."],"Empty stomach":[1,"Iron absorbs best without food, but take it with a little food if it upsets your stomach."],"Fatty meal":[0,"Food lowers absorption a little, but it eases stomach upset."]},
+"Calcium":{"Fatty meal":[0,"Calcium carbonate needs food, but fat itself is not required."],"Empty stomach":[0,"Citrate absorbs without food, but carbonate absorbs best with a meal."],"Fibre":[0,"A small effect. Spread calcium doses across the day."]},
+"Zinc":{"Fibre":[-1,"Phytates in fibre-rich grains and legumes bind zinc."],"Empty stomach":[0,"Absorbs well but may cause nausea. Take with a light snack if it does."]},
+"Magnesium":{"Empty stomach":[0,"Fine for absorption, but some forms loosen stools."]},
+"Omega-3":{"Fatty meal":[1,"Fat improves absorption of fish oil."],"Empty stomach":[-1,"Lower absorption and more fishy burps without a meal."]},
+"Vitamin C":{"Empty stomach":[0,"Fine, but large doses can upset an empty stomach."]},
+"Vitamin B12":{"Empty stomach":[0,"Supplement B12 is not bound to food, so it absorbs without a meal. Absorption depends on intrinsic factor from the stomach."],"Vitamin C":[0,"Very large vitamin C doses may break down B12 in a test tube, but this is not clinically important. No need to separate them."]},
+"Vitamin K2":{"Fatty meal":[1,"Fat soluble, so a fatty meal helps."],"Empty stomach":[-1,"Lower absorption without fat."]}},
+lb={s:null,w:null};
+function labChips(id,arr,key){var el=document.getElementById(id);el.innerHTML="";arr.forEach(function(t){var b=document.createElement("button");b.className="goal";b.textContent=t;b.setAttribute("aria-pressed",lb[key]===t);b.onclick=function(){lb[key]=t;labChips(id,arr,key);labRes()};el.appendChild(b)})}
+function labRes(){var r=document.getElementById("lr");if(!lb.s||!lb.w){r.innerHTML="";return}
+ if(lb.w===lb.s){r.innerHTML='<div class="res">Pick a different partner for this supplement.</div>';return}
+ var x=(AB[lb.s]||{})[lb.w]||[0,"No major absorption effect is known for this pair. If unsure, take them at different times and ask your pharmacist."],
+ v=x[0]>0?["🟢 Boosts absorption",90,"var(--ok)"]:x[0]<0?["🔴 Lowers absorption",25,"var(--no)"]:["🟡 Little effect or it depends",55,"#d9a400"];
+ r.innerHTML='<div class="res"><b>'+lb.s+' + '+lb.w.toLowerCase()+'</b><div class="mtr"><i style="width:'+v[1]+'%;background:'+v[2]+'"></i></div><p style="margin:0"><b>'+v[0]+'.</b> '+x[1]+'</p></div>'}
+function labInit(){labChips("ls",LS,"s");labChips("lw",LW,"w")}
+drawGoals();filt();intro();mNew();bmInit();labInit();
+</script>
+<script>
+(function(){
+var intro=document.getElementById("intro"),btn=document.getElementById("unlock"),cv=document.getElementById("cv");
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function finish(){intro.classList.add("out");document.body.classList.remove("lk");document.querySelector(".wrap").classList.add("rv");setTimeout(function(){intro.style.display="none"},1200)}
+function plain(){intro.classList.add("show");setTimeout(function(){intro.classList.add("ready")},600);btn.onclick=function(){intro.classList.add("go");setTimeout(finish,500)}}
+var T=window.THREE,R;
+try{if(!T)throw 0;R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){plain();return}
+R.setPixelRatio(Math.min(devicePixelRatio||1,2));
+var sc=new T.Scene(),cam=new T.PerspectiveCamera(38,1,.1,100),bz=10,mats=[],caps=[],go=0,raf,t0=performance.now();
+function size(){var w=innerWidth,h=innerHeight,a=w/h;R.setSize(w,h,false);cam.aspect=a;bz=a<.8?15:a<1.3?12:10;cam.updateProjectionMatrix()}
+size();addEventListener("resize",size);
+sc.add(new T.AmbientLight(0x2a2a66,.7));
+var l1=new T.PointLight(0x2f6bff,3.4,40),l2=new T.PointLight(0xb04bff,3.4,40),burst=new T.PointLight(0xcfc4ff,0,16);sc.add(l1,l2,burst);
+function mk(c){var m=new T.MeshPhysicalMaterial({color:c,metalness:.35,roughness:.08,clearcoat:1,clearcoatRoughness:.05,transparent:true,opacity:0,side:T.DoubleSide,emissive:c,emissiveIntensity:.14,depthWrite:false});m.userData.o=.42;mats.push(m);return m}
+function gl(c){var m=new T.MeshBasicMaterial({color:c,transparent:true,opacity:0,side:T.BackSide,blending:T.AdditiveBlending,depthWrite:false});m.userData.o=.16;mats.push(m);return m}
+function half(c,flip){var g=new T.Group(),r=.9,L=1.5,m=mk(c),q=gl(c);
+ var cy=new T.CylinderGeometry(r,r,L,48,1,true),sp=new T.SphereGeometry(r,48,24,0,Math.PI*2,0,Math.PI/2);
+ var a=new T.Mesh(cy,m),b=new T.Mesh(sp,m),a2=new T.Mesh(cy,q),b2=new T.Mesh(sp,q);
+ a.position.y=a2.position.y=L/2;b.position.y=b2.position.y=L;a2.scale.set(1.07,1,1.07);b2.scale.setScalar(1.07);
+ var dm=new T.MeshBasicMaterial({color:0xaab4ff,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide});caps.push(dm);
+ var d=new T.Mesh(new T.CircleGeometry(r,48),dm);d.rotation.x=-Math.PI/2;
+ g.add(a,b,a2,b2,d);if(flip)g.rotation.x=Math.PI;return g}
+var A=half(0x3b7bff,false),B=half(0xa855ff,true),inner=new T.Group(),out=new T.Group();
+inner.add(A,B);out.add(inner);out.rotation.z=.55;sc.add(out);
+var n=700,pos=new Float32Array(n*3);for(var i=0;i<n;i++){pos[i*3]=(Math.random()-.5)*70;pos[i*3+1]=(Math.random()-.5)*50;pos[i*3+2]=-8-Math.random()*30}
+var sg=new T.BufferGeometry();sg.setAttribute("position",new T.BufferAttribute(pos,3));
+var stars=new T.Points(sg,new T.PointsMaterial({size:.09,color:0x8fa8ff,transparent:true,opacity:.7,depthWrite:false}));sc.add(stars);
+function loop(now){raf=requestAnimationFrame(loop);var t=(now-t0)/1000,f=Math.min(1,t/(reduce?.3:3.2));f=1-Math.pow(1-f,3);
+ var s=0;if(go){s=Math.min(1,(now-go)/(reduce?300:1800));s=s<.5?4*s*s*s:1-Math.pow(-2*s+2,3)/2}
+ mats.forEach(function(m){m.opacity=m.userData.o*f});
+ out.scale.setScalar(.7+.3*f);out.position.y=Math.sin(t*.9)*.18;
+ if(!reduce){inner.rotation.x=t*.32;inner.rotation.y=t*.21}
+ A.position.y=s*3.4;B.position.y=-s*3.4;
+ caps.forEach(function(c){c.opacity=s*.85});
+ burst.intensity=Math.sin(Math.PI*s)*16;cam.position.z=bz-s*2.4;
+ l1.position.set(Math.cos(t*.8)*6,Math.sin(t*.6)*3,5);l2.position.set(Math.cos(t*.8+3.14)*6,Math.sin(t*.6+2)*3,5);
+ stars.rotation.y=t*.01;R.render(sc,cam)}
+raf=requestAnimationFrame(loop);
+setTimeout(function(){intro.classList.add("show")},700);
+setTimeout(function(){intro.classList.add("ready")},reduce?900:3200);
+btn.onclick=function(){btn.disabled=true;go=performance.now();intro.classList.add("go");
+ setTimeout(finish,reduce?400:1300);
+ setTimeout(function(){cancelAnimationFrame(raf);removeEventListener("resize",size);R.dispose()},reduce?2000:3000)};
+})();
+</script>
+<script>
+(function(){
+var c=document.getElementById("fx"),rm=matchMedia("(prefers-reduced-motion: reduce)").matches,root=document.documentElement;
+if(c){var x=c.getContext("2d"),W,H,P=[],mx=0,my=0;
+ function rs(){var d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}rs();addEventListener("resize",rs);
+ for(var i=0;i<(W<700?34:64);i++)P.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.4,v:Math.random()*.16+.03,z:Math.random()*.8+.2,h:Math.random()<.6?255:215});
+ function f(){x.clearRect(0,0,W,H);P.forEach(function(p){p.y-=p.v;p.x+=Math.sin(p.y*.01+p.z*6)*.12;if(p.y<-10){p.y=H+10;p.x=Math.random()*W}
+  var px=p.x+mx*p.z*18,py=p.y+my*p.z*12,g=x.createRadialGradient(px,py,0,px,py,p.r*5);g.addColorStop(0,"hsla("+p.h+",90%,80%,"+(.5*p.z)+")");g.addColorStop(1,"hsla("+p.h+",90%,70%,0)");x.fillStyle=g;x.beginPath();x.arc(px,py,p.r*5,0,6.283);x.fill()});if(!rm)requestAnimationFrame(f)}
+ f();
+ var tk=0;function upd(){tk=0;root.style.setProperty("--mx",mx.toFixed(3));root.style.setProperty("--my",my.toFixed(3));root.style.setProperty("--sy",scrollY)}
+ function q(){if(!tk){tk=1;requestAnimationFrame(upd)}}
+ if(!rm){addEventListener("pointermove",function(e){mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;q()},{passive:true});addEventListener("scroll",q,{passive:true})}
+}
+var secs=document.querySelectorAll("section");
+if("IntersectionObserver" in window&&!rm){secs.forEach(function(s){s.classList.add("rv0")});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.1});
+ secs.forEach(function(s){io.observe(s)})}
+})();
+</script>
+</body>
+</html>
